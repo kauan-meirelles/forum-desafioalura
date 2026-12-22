@@ -1,67 +1,52 @@
-# 🚀 Forum Desafio Alura
+# API Fórum
 
-Este projeto é uma API REST desenvolvida com Java e Spring Boot, simulando a funcionalidade de um fórum. Foi criado como parte do desafio da Alura. 🎯
+API REST de fórum feita com Java e Spring Boot. Usuários cadastrados criam, listam, atualizam e excluem tópicos, e o acesso às rotas protegidas é controlado com autenticação JWT.
 
-## ✨ Funcionalidades
+Projeto desenvolvido como desafio da Alura, com foco em back-end: regras de negócio, persistência com JPA e segurança com Spring Security.
 
-- 📝 **CRUD completo de tópicos:**
-  - ➕ Criar novo tópico
-  - 📋 Listar todos os tópicos
-  - 🔍 Visualizar tópico por ID
-  - ✏️ Atualizar tópico existente
-  - 🗑️ Excluir tópico
-- 🔐 **(Opcional)** Autenticação e autorização com Spring Security + JWT
+## O que a API faz
 
-## 🛠️ Tecnologias
+- Cadastro de usuário com senha protegida por BCrypt
+- Login com e-mail e senha, retornando um token JWT assinado
+- CRUD completo de tópicos: criar, listar, detalhar, atualizar e excluir
+- Rotas protegidas: sem token válido no cabeçalho `Authorization: Bearer`, a requisição é recusada
+- Validação dos dados de entrada com Bean Validation
 
-- ☕ Java 17
-- 🌱 Spring Boot
-- 🌐 Spring Web MVC (REST)
-- 🗄️ Spring Data JPA + Hibernate
-- 🐬 MySQL (ou outro banco relacional)
-- 🔒 Spring Security + JWT (se implementado)
-- 📦 Maven como gerenciador de dependências
+## Como a autenticação funciona
 
-## ⚙️ Pré-requisitos
+1. O usuário se cadastra e faz login em `POST /auth` com e-mail e senha.
+2. A API valida as credenciais e devolve um token JWT assinado, com prazo de expiração.
+3. Nas próximas requisições, o token vai no cabeçalho `Authorization: Bearer <token>`.
+4. Um filtro de segurança valida o token em cada requisição antes de liberar as rotas protegidas. A sessão é stateless, ou seja, o servidor não guarda estado de login.
 
-- ☕ Java JDK 17+
-- 📦 Maven 3.6+
-- 🐬 Banco de dados MySQL (ou equivalente)
+## Tecnologias
 
-## 🚀 Guia de instalação e execução
+- Java 17
+- Spring Boot
+- Spring Web (REST)
+- Spring Security + JWT
+- Spring Data JPA + Hibernate
+- MySQL
+- Maven
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/kauan-meirelles/forum-desafioalura.git
-2. Navegue até o diretório do projeto:
-  ```bash
-   cd forum-desafioalura
-  ```   
-3. Compile e execute o projeto:
-  ```bash
-  mvn spring-boot:run
-  ```
-4. Acesse a API em http://localhost:8080. 🌐
+## Como rodar
 
-## 📌 Endpoints disponíveis
-GET /api/topicos — Listar todos os tópicos 📋
+Pré-requisitos: Java 17, Maven e MySQL instalados.
 
-GET /api/topicos/{id} — Visualizar tópico por ID 🔍
+```bash
+git clone https://github.com/kauan-meirelles/forum-desafioalura.git
+cd forum-desafioalura/forumhub
+```
 
-POST /api/topicos — Criar novo tópico ➕
+Configure o acesso ao banco e o segredo do JWT em `src/main/resources/application.properties` e rode:
 
-PUT /api/topicos/{id} — Atualizar tópico existente ✏️
+```bash
+mvn spring-boot:run
+```
 
-DELETE /api/topicos/{id} — Excluir tópico 🗑️
+A API sobe em `http://localhost:8080`.
 
-## 🔐 Autenticação e autorização (opcional)
-Se implementado, a autenticação é realizada via JWT. Para obter um token, faça uma requisição POST para o endpoint /api/auth/login com as credenciais do usuário. 🔑
+## Autor
 
-## 🤝 Contribuições
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests. 🚧
-
-## 📄 Licença
-Este projeto está licenciado sob a MIT License. 📜
-   
-   
-
+Kauan Meirelles, desenvolvedor full stack júnior de Salvador.
+LinkedIn: https://www.linkedin.com/in/kauan-meirelles
